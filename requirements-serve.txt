@@ -1,0 +1,9 @@
+tensorflow-cpu==2.12.0
+Flask
+Flask-Cors
+numpy
+Pillow
+python-box==6.0.2
+PyYAML
+ensure==1.0.2
+joblib
