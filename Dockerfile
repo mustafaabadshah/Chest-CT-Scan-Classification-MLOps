@@ -1,9 +1,10 @@
-FROM python:3.8-slim-buster
-
-RUN apt update -y && apt install awscli -y
+FROM python:3.10-slim
 WORKDIR /app
-
-COPY . /app
-RUN pip install -r requirements.txt
-
-CMD ["python3", "app.py"]
+COPY requirements-serve.txt .
+RUN pip install --no-cache-dir -r requirements-serve.txt
+COPY app.py .
+COPY src ./src
+COPY templates ./templates
+COPY model ./model
+ENV PYTHONPATH=/app/src
+CMD ["python", "app.py"]
