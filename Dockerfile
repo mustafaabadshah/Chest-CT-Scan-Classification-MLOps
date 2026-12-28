@@ -7,4 +7,5 @@ COPY src ./src
 COPY templates ./templates
 COPY model ./model
 ENV PYTHONPATH=/app/src
+EXPOSE 8080
 CMD ["python", "app.py"]
