@@ -38,6 +38,14 @@ def version():
     return "1.0"
 
 
+@app.route("/ready", methods=['GET'])
+@cross_origin()
+def ready():
+    if os.path.exists("model/model.h5"):
+        return "ready", 200
+    return "", 503
+
+
 @app.route("/predict", methods=['POST'])
 @cross_origin()
 def predictRoute():
