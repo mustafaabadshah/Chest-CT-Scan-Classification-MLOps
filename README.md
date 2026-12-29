@@ -263,6 +263,15 @@ IMAGE_NAME=chest-ct-classifier:latest docker compose up -d
 
 ---
 
+## Endpoints
+
+- `/` — Web interface (GET)
+- `/health` — Health check (GET)
+- `/version` — Version info (GET)
+- `/predict` — Live inference (POST)
+
+---
+
 ## ☁️ Continuous Integration & Deployment (AWS & Jenkins)
 
 ```mermaid
