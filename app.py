@@ -35,7 +35,7 @@ def health():
 @app.route("/version", methods=['GET'])
 @cross_origin()
 def version():
-    return "1.0"
+    return os.environ.get('APP_VERSION', '1.0')
 
 
 clApp = ClientApp()
