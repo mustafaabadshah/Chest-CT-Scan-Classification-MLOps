@@ -38,6 +38,14 @@ def version():
     return os.environ.get('APP_VERSION', '1.0')
 
 
+@app.route("/ready", methods=['GET'])
+@cross_origin()
+def ready():
+    if os.path.exists("model/model.h5"):
+        return "ready", 200
+    return "", 503
+
+
 clApp = ClientApp()
 
 @app.route("/predict", methods=['POST'])
