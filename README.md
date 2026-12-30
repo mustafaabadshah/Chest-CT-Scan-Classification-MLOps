@@ -233,6 +233,20 @@ IMAGE_NAME=chest-ct-classifier:latest docker compose up -d
 
 ---
 
+## Run with Docker
+
+### Build the image
+```bash
+docker build -t chest-ct-classifier:latest .
+```
+
+### Run on port 8080
+```bash
+docker run -p 8080:8080 chest-ct-classifier:latest
+```
+
+---
+
 ## 🌐 API Reference
 
 ### 1. Web Interface
