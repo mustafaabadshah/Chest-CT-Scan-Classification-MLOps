@@ -1,3 +1,4 @@
+# Flask web application for Chest CT-Scan Disease Classification prediction and training routes
 from flask import Flask, request, jsonify, render_template
 import os
 from flask_cors import CORS, cross_origin
