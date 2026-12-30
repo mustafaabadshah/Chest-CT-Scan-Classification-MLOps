@@ -277,6 +277,15 @@ docker run -p 8080:8080 chest-ct-classifier:latest
 
 ---
 
+## Endpoints
+
+- `/` — Web interface (GET)
+- `/health` — Health check (GET)
+- `/version` — Version info (GET)
+- `/predict` — Live inference (POST)
+
+---
+
 ## ☁️ Continuous Integration & Deployment (AWS & Jenkins)
 
 ```mermaid
