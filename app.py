@@ -35,22 +35,32 @@ def health():
 @app.route("/version", methods=['GET'])
 @cross_origin()
 def version():
-    return "1.0"
+    return os.environ.get('APP_VERSION', '1.0')
 
+
+@app.route("/ready", methods=['GET'])
+@cross_origin()
+def ready():
+    if os.path.exists("model/model.h5"):
+        return "ready", 200
+    return "", 503
+
+
+clApp = ClientApp()
 
 @app.route("/predict", methods=['POST'])
 @cross_origin()
 def predictRoute():
-    image = request.json['image']
+    image = request.json.get('image')
+    if image is None:
+        return jsonify({"error": "Request body must contain 'image' field"}), 400
     decodeImage(image, clApp.filename)
     result = clApp.classifier.predict()
     return jsonify(result)
 
 
-
 if __name__ == "__main__":
-    clApp = ClientApp()
-    app.run(host='0.0.0.0', port=8080, debug=False)
+    app.run(host='0.0.0.0', port=int(os.environ.get('PORT', 8080)), debug=False)
 
 
 
