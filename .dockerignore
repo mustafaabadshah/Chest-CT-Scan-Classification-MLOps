@@ -7,3 +7,5 @@ artifacts/
 logs/
 notebooks/
 venv/
+research/
+tests/
