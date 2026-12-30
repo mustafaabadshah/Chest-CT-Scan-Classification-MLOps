@@ -38,19 +38,21 @@ def version():
     return "1.0"
 
 
+clApp = ClientApp()
+
 @app.route("/predict", methods=['POST'])
 @cross_origin()
 def predictRoute():
-    image = request.json['image']
+    image = request.json.get('image')
+    if image is None:
+        return jsonify({"error": "Request body must contain 'image' field"}), 400
     decodeImage(image, clApp.filename)
     result = clApp.classifier.predict()
     return jsonify(result)
 
 
-
 if __name__ == "__main__":
-    clApp = ClientApp()
-    app.run(host='0.0.0.0', port=8080, debug=False)
+    app.run(host='0.0.0.0', port=int(os.environ.get('PORT', 8080)), debug=False)
 
 
 
