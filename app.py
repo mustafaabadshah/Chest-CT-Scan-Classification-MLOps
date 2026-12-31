@@ -51,7 +51,10 @@ clApp = ClientApp()
 @app.route("/predict", methods=['POST'])
 @cross_origin()
 def predictRoute():
-    image = request.json.get('image')
+    payload = request.get_json(silent=True)
+    if payload is None:
+        return jsonify({"error": "Request body must be valid JSON"}), 400
+    image = payload.get('image')
     if image is None:
         return jsonify({"error": "Request body must contain 'image' field"}), 400
     decodeImage(image, clApp.filename)
