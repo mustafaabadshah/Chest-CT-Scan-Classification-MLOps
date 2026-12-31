@@ -7,5 +7,8 @@ COPY src ./src
 COPY templates ./templates
 COPY model ./model
 ENV PYTHONPATH=/app/src
+RUN groupadd -r appuser && useradd -r -g appuser -d /app -s /sbin/nologin appuser
+RUN chown -R appuser:appuser /app
 EXPOSE 8080
+USER appuser
 CMD ["python", "app.py"]
