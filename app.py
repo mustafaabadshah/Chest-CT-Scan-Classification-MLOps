@@ -1,4 +1,6 @@
 from flask import Flask, request, jsonify, render_template
+import base64
+import binascii
 import os
 from flask_cors import CORS, cross_origin
 from cnnClassifier.utils.common import decodeImage
@@ -54,6 +56,10 @@ def predictRoute():
     image = request.json.get('image')
     if image is None:
         return jsonify({"error": "Request body must contain 'image' field"}), 400
+    try:
+        base64.b64decode(image, validate=True)
+    except (binascii.Error, ValueError, TypeError):
+        return jsonify({"error": "Invalid base64 image"}), 400
     decodeImage(image, clApp.filename)
     result = clApp.classifier.predict()
     return jsonify(result)
